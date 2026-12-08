@@ -25,6 +25,17 @@ def power(a, b):
     return a ** b
 
 
+def clamp(value, low, high):
+    """Limit value to the inclusive range low..high."""
+    if low > high:
+        raise ValueError("low must not be greater than high")
+    if value < low:
+        return low
+    if value > high:
+        return high
+    return value
+
+
 def average(numbers):
     """Return the mean of numbers, ignoring None entries."""
     values = [n for n in numbers if n is not None]

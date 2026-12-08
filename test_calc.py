@@ -1,6 +1,6 @@
 import pytest
 
-from calc import add, average, divide, evaluate, multiply, power, subtract
+from calc import add, average, clamp, divide, evaluate, multiply, power, subtract
 
 
 def test_add():
@@ -30,6 +30,30 @@ def test_average():
 def test_average_empty():
     with pytest.raises(ValueError):
         average([])
+
+
+@pytest.mark.parametrize(
+    "value, low, high, expected",
+    [
+        (5, 1, 10, 5),
+        (-3, 1, 10, 1),
+        (99, 1, 10, 10),
+        (1, 1, 10, 1),
+        (10, 1, 10, 10),
+        (0, 4, 4, 4),
+        (4, 4, 4, 4),
+        (9, 4, 4, 4),
+        (2.5, -1.5, 1.5, 1.5),
+    ],
+)
+def test_clamp(value, low, high, expected):
+    assert clamp(value, low, high) == expected
+
+
+@pytest.mark.parametrize("value", [-100, 3, 5, 100])
+def test_clamp_low_greater_than_high(value):
+    with pytest.raises(ValueError):
+        clamp(value, 5, 3)
 
 
 def test_divide():
