@@ -1,6 +1,6 @@
 import pytest
 
-from calc import add, average, clamp, divide, evaluate, multiply, power, subtract
+from calc import add, average, clamp, divide, evaluate, median, multiply, power, subtract
 
 
 def test_add():
@@ -30,6 +30,32 @@ def test_average():
 def test_average_empty():
     with pytest.raises(ValueError):
         average([])
+
+
+@pytest.mark.parametrize(
+    "numbers, expected",
+    [
+        ([3, 1, 2], 2),
+        ([5], 5),
+        ([4, 1, 3, 2], 2.5),
+        ([1, None, 3], 2),
+        ([None, 7, None, -1.5], 2.75),
+    ],
+)
+def test_median(numbers, expected):
+    assert median(numbers) == expected
+
+
+def test_median_does_not_modify_input():
+    numbers = [3, None, 1, 2]
+    median(numbers)
+    assert numbers == [3, None, 1, 2]
+
+
+@pytest.mark.parametrize("numbers", [[], [None, None]])
+def test_median_empty(numbers):
+    with pytest.raises(ValueError):
+        median(numbers)
 
 
 @pytest.mark.parametrize(
