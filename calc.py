@@ -49,10 +49,14 @@ def median(numbers):
 
     For an even count, returns the mean of the two middle values.
     """
-    values = [n for n in numbers if n is not None]
+    values = sorted(n for n in numbers if n is not None)
     if not values:
         raise ValueError("cannot take the median of an empty list")
-    return statistics.median(values)
+    middle = len(values) // 2
+    if len(values) % 2:
+        return values[middle]
+    # statistics.mean averages exactly, so large ints stay exact and large floats don't overflow.
+    return statistics.mean(values[middle - 1 : middle + 1])
 
 
 _TOKEN = re.compile(r"\s*(?:([0-9]+(?:\.[0-9]*)?|\.[0-9]+)|(.))", re.DOTALL)
