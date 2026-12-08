@@ -29,7 +29,11 @@ def clamp(value, low, high):
     """Limit value to the inclusive range low..high."""
     if low > high:
         raise ValueError("low must not be greater than high")
-    return max(low, min(value, high))
+    if value < low:
+        return low
+    if value > high:
+        return high
+    return value
 
 
 def average(numbers):
