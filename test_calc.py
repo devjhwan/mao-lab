@@ -1,6 +1,6 @@
 import pytest
 
-from calc import add, divide, multiply, power, subtract
+from calc import add, divide, evaluate, multiply, power, subtract
 
 
 def test_add():
@@ -30,3 +30,59 @@ def test_divide():
 def test_divide_by_zero():
     with pytest.raises(ZeroDivisionError):
         divide(1, 0)
+
+
+@pytest.mark.parametrize(
+    "expression, expected",
+    [
+        ("1 + 2 * 3", 7),
+        ("(1 + 2) * 3", 9),
+        ("-2 * -0.5", 1),
+        ("10 - 4 - 3", 3),
+        ("8 / 4 / 2", 1),
+        ("-(2 + 3) * .5", -2.5),
+        ("2 - -3", 5),
+        (" 42 ", 42),
+        ("(" * 100000 + "1" + ")" * 100000, 1),
+    ],
+)
+def test_evaluate(expression, expected):
+    assert evaluate(expression) == expected
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        "",
+        "   ",
+        "1 +",
+        "* 2",
+        "1 2",
+        "(1 + 2",
+        "1 + 2)",
+        "()",
+        "1 / 0",
+        "1 / (2 - 2)",
+        "2 ** 3",
+        "1e5",
+        "inf",
+        "nan",
+        "1_000",
+        "1..2",
+        "+1",
+        "__import__('os').system('echo hacked')",
+        "\x00",
+        "١",
+        "9" * 400,
+        "1" + "0" * 300 + " * 1" + "0" * 300,
+        "(" * 100000 + "1",
+    ],
+)
+def test_evaluate_invalid(expression):
+    with pytest.raises(ValueError):
+        evaluate(expression)
+
+
+def test_evaluate_rejects_non_string():
+    with pytest.raises(ValueError):
+        evaluate(None)
