@@ -1,5 +1,6 @@
 import math
 import re
+import statistics
 
 
 def add(a, b):
@@ -25,9 +26,11 @@ def power(a, b):
 
 
 def average(numbers):
-    if not numbers:
+    """Return the mean of numbers, ignoring None entries."""
+    values = [n for n in numbers if n is not None]
+    if not values:
         raise ValueError("cannot average an empty list")
-    return sum(numbers) / len(numbers)
+    return statistics.mean(values)
 
 
 _TOKEN = re.compile(r"\s*(?:([0-9]+(?:\.[0-9]*)?|\.[0-9]+)|(.))", re.DOTALL)
