@@ -44,6 +44,21 @@ def average(numbers):
     return statistics.mean(values)
 
 
+def median(numbers):
+    """Return the median of numbers, ignoring None entries.
+
+    For an even count, returns the mean of the two middle values.
+    """
+    values = sorted(n for n in numbers if n is not None)
+    if not values:
+        raise ValueError("cannot take the median of an empty list")
+    middle = len(values) // 2
+    if len(values) % 2:
+        return values[middle]
+    # statistics.mean averages exactly, so large ints stay exact and large floats don't overflow.
+    return statistics.mean(values[middle - 1 : middle + 1])
+
+
 _TOKEN = re.compile(r"\s*(?:([0-9]+(?:\.[0-9]*)?|\.[0-9]+)|(.))", re.DOTALL)
 _BINARY = {"+": (1, add), "-": (1, subtract), "*": (2, multiply), "/": (2, divide)}
 _NEGATE = "neg"
