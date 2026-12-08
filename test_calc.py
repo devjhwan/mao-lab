@@ -1,6 +1,6 @@
 import pytest
 
-from calc import add, divide, evaluate, multiply, power, subtract
+from calc import add, average, divide, evaluate, multiply, power, subtract
 
 
 def test_add():
@@ -20,6 +20,16 @@ def test_power():
     assert power(2, 3) == 8
     assert power(5, 0) == 1
     assert power(2, -1) == 0.5
+
+
+def test_average():
+    assert average([1, 2, 3]) == 2
+    assert average([2.5]) == 2.5
+
+
+def test_average_empty():
+    with pytest.raises(ValueError):
+        average([])
 
 
 def test_divide():

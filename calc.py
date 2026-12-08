@@ -24,6 +24,12 @@ def power(a, b):
     return a ** b
 
 
+def average(numbers):
+    if not numbers:
+        raise ValueError("cannot average an empty list")
+    return sum(numbers) / len(numbers)
+
+
 _TOKEN = re.compile(r"\s*(?:([0-9]+(?:\.[0-9]*)?|\.[0-9]+)|(.))", re.DOTALL)
 _BINARY = {"+": (1, add), "-": (1, subtract), "*": (2, multiply), "/": (2, divide)}
 _NEGATE = "neg"
